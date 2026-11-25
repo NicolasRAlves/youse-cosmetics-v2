@@ -124,19 +124,17 @@
     <div class="container">
       <header class="secao__cab secao__cab--linha">
         <div>
-          <p class="eyebrow">Galeria</p>
+          <p class="eyebrow">Cases reais</p>
           <h2 class="titulo" id="galeria-titulo">Quem usa, <em>mostra</em>.</h2>
         </div>
-        <p class="secao__intro">Clientes reais que usam Youse. Toque na foto para conhecer o produto.</p>
+        <p class="secao__intro">Clientes reais com os produtos Youse, em foto e em vídeo. Toque para conhecer o produto.</p>
       </header>
-      <ul class="ugc-grade" data-galeria>
 {{galeria}}
-        <li class="ugc ugc--convite">
-          <p class="ugc__hashtag">{{hashtag}}</p>
-          <p>Poste o seu antes e depois com a hashtag e marque <strong>{{instagram_user}}</strong> para aparecer aqui.</p>
-          <a class="btn btn--claro btn--sm" href="{{instagram}}" {{ext}}>{{i_insta}} Seguir no Instagram</a>
-        </li>
-      </ul>
+      <div class="galeria__convite" data-reveal>
+        <p class="ugc__hashtag">{{hashtag}}</p>
+        <p>Poste o seu resultado com a hashtag e marque <strong>{{instagram_user}}</strong> para aparecer aqui.</p>
+        <a class="btn btn--primario btn--sm" href="{{instagram}}" {{ext}}>{{i_insta}} Seguir no Instagram</a>
+      </div>
     </div>
   </section>
 

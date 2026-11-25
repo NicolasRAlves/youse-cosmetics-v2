@@ -103,3 +103,6 @@ for f in "$VID_EXTRA"/video_*.*; do
 done
 rm -rf "$TMP"
 echo "Pronto."
+
+# Cases reais da marca (fotos e vídeo de clientes)
+bash "$(dirname "$0")/processar-cases.sh"

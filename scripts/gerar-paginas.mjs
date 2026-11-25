@@ -13,7 +13,7 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
-import { esc, EXT, icon, picProduto, picFoto, picFrame, picPoster, varsCor, fios, criar } from './lib/componentes.mjs';
+import { esc, EXT, icon, picProduto, picFoto, picFrame, picPoster, picCase, varsCor, fios, criar } from './lib/componentes.mjs';
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -233,18 +233,36 @@ function blocoIngredientes(b) {
 }
 
 function blocoGaleria(b) {
-  // Fotos reais de clientes (pares de antes e depois). [CLIENTE VALIDAR] autorização de uso de imagem.
-  const ids = ['btx', 'quiabo', 'youliss', 'youliss-2'];
-  return ids.map((id) => {
-    const par = Y.antesDepois.find((x) => x.id === id); const p = porSlug[par.produto];
-    return `<li class="ugc" style="${varsCor(p)}" data-reveal>
-      <a class="ugc__link" href="${b}produtos/${p.slug}/">
-        ${picFrame(par.depois, par.altDepois, b, { classe: 'ugc__depois' })}
-        <span class="ugc__antes">${picFrame(par.antes, par.altAntes, b)}<small>Antes</small></span>
-        <span class="ugc__tag"><span class="ponto" aria-hidden="true"></span>${esc(p.nome)}</span>
-      </a>
-    </li>`;
+  // Cases reais da marca: vídeo de cliente + fotos de clientes com o produto. [CLIENTE VALIDAR] autorização de uso de imagem.
+  const cv = Y.casesVideo; const pv = cv.produto ? porSlug[cv.produto] : null;
+  const estilo = pv ? ` style="${varsCor(pv)}"` : '';
+  const rotulo = pv ? `<span class="case__tag"><span class="ponto" aria-hidden="true"></span>${esc(pv.nome)}</span> ` : '';
+  const conhecer = pv ? `<a class="link-seta" href="${b}produtos/${pv.slug}/" style="${varsCor(pv)}">Conhecer o ${esc(pv.nome)} ${icon('seta')}</a>` : '';
+  const video = `<figure class="case-video"${estilo} data-reveal>
+      <div class="case-video__quadro">
+        <video controls playsinline preload="none" poster="${b}assets/video/${cv.poster}.jpg" width="${cv.w}" height="${cv.h}" aria-label="Vídeo de cliente: ${esc(cv.legenda)}">
+          <source src="${b}assets/video/${cv.arquivo}" type="video/mp4">
+          Seu navegador não reproduz vídeos. <a href="${b}assets/video/${cv.arquivo}">Baixe o vídeo</a>.
+        </video>
+      </div>
+      <figcaption>${rotulo}${esc(cv.legenda)}</figcaption>
+      ${conhecer}
+    </figure>`;
+  const fotos = Y.cases.map((caso) => {
+    const p = porSlug[caso.produto];
+    return `<li class="case" style="${varsCor(p)}" data-reveal>
+        <a class="case__link" href="${b}produtos/${p.slug}/">
+          ${picCase(caso, b)}
+          <span class="case__tag"><span class="ponto" aria-hidden="true"></span>${esc(p.nome)}</span>
+        </a>
+      </li>`;
   }).join('\n');
+  return `<div class="cases">
+      ${video}
+      <ul class="cases__grade" aria-label="Fotos de clientes com os produtos">
+${fotos}
+      </ul>
+    </div>`;
 }
 
 /* ---------------- blocos da PÁGINA DE PRODUTO ---------------- */
@@ -265,9 +283,22 @@ function blocoResultadoProduto(p, b) {
   const ids = [].concat(p.antesDepois || []);
   const pares = ids.map((id) => Y.antesDepois.find((x) => x.id === id)).filter(Boolean);
   const vids = [].concat(p.video || []).map((n) => Y.videos.find((x) => x.n === n)).filter(Boolean);
+  // Case real do produto (foto de cliente), quando existir.
+  const caso = Y.cases.find((x) => x.produto === p.slug);
+  if (caso) partes.push(`<figure class="case-prod" data-reveal>${picCase(caso, b, { sizes: '(min-width: 900px) 40vw, 90vw' })}<figcaption><strong>Case real</strong> · ${esc(caso.legenda)}. Resultados podem variar de pessoa para pessoa.</figcaption></figure>`);
   pares.forEach((par) => partes.push(`<div class="resultado__ad" data-reveal>${antesDepois(par, b)}</div>`));
-  // Espaço reservado só quando o produto não tem nenhuma prova visual (nem foto, nem vídeo).
-  if (!pares.length && !vids.length) partes.push(`<div class="resultado__ad" data-reveal>${placeholderAntesDepois()}</div>`);
+  // Espaço reservado só quando o produto não tem nenhuma prova visual (nem foto, nem vídeo, nem case).
+  if (!pares.length && !vids.length && !caso) partes.push(`<div class="resultado__ad" data-reveal>${placeholderAntesDepois()}</div>`);
+  if (Y.casesVideo.produto && Y.casesVideo.produto === p.slug) {
+    const cv = Y.casesVideo;
+    partes.push(`<figure class="video-produto" data-reveal>
+      <video controls playsinline preload="none" poster="${b}assets/video/${cv.poster}.jpg" width="${cv.w}" height="${cv.h}" aria-label="Vídeo de cliente: ${esc(cv.legenda)}">
+        <source src="${b}assets/video/${cv.arquivo}" type="video/mp4">
+        Seu navegador não reproduz vídeos. <a href="${b}assets/video/${cv.arquivo}">Baixe o vídeo</a>.
+      </video>
+      <figcaption><strong>${esc(cv.titulo)}</strong> · ${esc(cv.legenda)}</figcaption>
+    </figure>`);
+  }
   for (const v of vids) {
     partes.push(`<figure class="video-produto" data-reveal>
       <video controls playsinline preload="none" poster="${b}assets/video/${v.poster}.jpg" width="720" height="1280" aria-label="Vídeo: ${esc(v.titulo)} — ${esc(v.legenda)}">

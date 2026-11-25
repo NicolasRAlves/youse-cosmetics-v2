@@ -583,6 +583,17 @@
     { id: 'salao', titulo: 'Do ondulado ao liso', antes: 'salao-antes', depois: 'salao-depois', produto: 'pos-salao', fonte: 'Quadros do vídeo “Salão em Casa”', altAntes: 'Cabelo loiro, de costas, antes: ondulado, com frizz e pontas secas', altDepois: 'O mesmo cabelo loiro, de costas, depois: liso, alinhado e com brilho' }
   ];
 
+  /* Cases reais da marca: fotos de clientes com o produto (uso de imagem [CLIENTE VALIDAR]).
+   * produto: slug do produto ligado ao case. Sem promessa de resultado: a legenda só descreve a foto. */
+  const cases = [
+    { id: 'quiabo', produto: 'quiabo', arquivo: 'quiabo', w: 900, h: 1125, legenda: 'Cliente com o Quiabo Reestruturante Premium', alt: 'Cabelo castanho, longo e liso, de costas, ao lado do frasco Quiabo Reestruturante Premium' },
+    { id: 'hydraspecial', produto: 'hydraspecial', arquivo: 'hydraspecial', w: 900, h: 988, legenda: 'Cliente com a Hydraspecial', alt: 'Cabelo castanho liso e com brilho, de costas, com o pote Hydraspecial ao fundo' },
+    { id: 'sos', produto: 'sos', arquivo: 'sos', w: 900, h: 1125, legenda: 'Cliente com a Máscara SOS', alt: 'Cabelo escuro e liso, de costas, com a máscara SOS apoiada no ombro' },
+    { id: 'glamour', produto: 'glamour', arquivo: 'glamour', w: 900, h: 1125, legenda: 'Cliente com o Glamour Shampoo 1 e Condicionador 2', alt: 'Cabelo escuro e liso, de costas, com o shampoo Glamour 1 em primeiro plano e o condicionador Glamour 2 ao fundo' }
+  ];
+  /* Vídeo de cliente com o BTX Quiabo (cabelo ondulado → liso). Produto confirmado pela Youse. */
+  const casesVideo = { arquivo: 'case-btx.mp4', poster: 'case-btx-poster', produto: 'btx-quiabo', titulo: 'Case em vídeo', legenda: 'Cliente com o BTX Quiabo, do cabelo ondulado ao liso', w: 720, h: 1280 };
+
   /* Diagnóstico Capilar — [CLIENTE VALIDAR] mapeamento queixa → ritual */
   const diagnostico = [
     { id: 'frizz', queixa: 'Frizz e volume', detalhe: 'Fios armados, que não assentam', ritual: ['purify', 'youliss', 'oil-blend-argan'], tempo: '40 min de pausa no Youliss' },
@@ -609,7 +620,7 @@
 
   root.YOUSE = {
     site, whats, categorias, necessidades, produtos, porSlug,
-    faqPendente, videos, antesDepois, diagnostico, ingredientes,
+    faqPendente, videos, antesDepois, cases, casesVideo, diagnostico, ingredientes,
     cores: { tema, contraste, misturar }
   };
 })(typeof window !== 'undefined' ? window : globalThis);

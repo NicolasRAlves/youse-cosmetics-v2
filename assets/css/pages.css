@@ -366,3 +366,34 @@
 .ugc--convite p { margin: 0; }
 @media (max-width: 1080px) { .ugc-grade { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ugc--convite { grid-column: 1 / -1; } }
 @media (max-width: 560px) { .ugc--convite { flex-direction: column; align-items: flex-start; } }
+
+/* ===== Cases reais da marca (home) ===== */
+.cases { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.5fr); gap: clamp(24px, 3.5vw, 48px); align-items: start; }
+.case-video { margin: 0; display: grid; gap: 14px; justify-items: start; max-width: 340px; width: 100%; }
+.case-video__quadro { width: 100%; aspect-ratio: 9 / 16; border-radius: 24px; overflow: hidden; background: var(--ink-2); border: 1px solid var(--linha); }
+.case-video video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.case-video figcaption { font-size: .92rem; color: var(--texto-2); line-height: 1.45; }
+.case-video .link-seta { margin-top: 2px; }
+.cases__grade { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.case { position: relative; border-radius: 22px; overflow: hidden; background: var(--ink-2); border: 1px solid var(--linha); aspect-ratio: 4 / 5; }
+.case__link { display: block; position: relative; height: 100%; color: inherit; text-decoration: none; }
+.case__link picture { display: block; height: 100%; }
+.case img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
+.case__link:hover img, .case__link:focus-visible img { transform: scale(1.03); }
+.case__link:focus-visible { outline: 3px solid var(--foco); outline-offset: 3px; border-radius: 22px; }
+.case__tag { position: absolute; left: 12px; top: 12px; z-index: 1; display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 999px; font-size: .75rem; font-weight: 700; color: #fff; background: rgba(10, 10, 10, .72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.case-video .case__tag { position: static; }
+.galeria__convite { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: clamp(20px, 3vw, 32px); border-radius: 24px; background: linear-gradient(135deg, #2A0E1E, var(--ink-2)); border: 1px solid rgba(231, 51, 154, .35); }
+.galeria__convite p { margin: 0; color: var(--texto-2); }
+.galeria__convite .ugc__hashtag { margin: 0; }
+@media (max-width: 900px) {
+  .cases { grid-template-columns: 1fr; }
+  .case-video { max-width: 300px; justify-self: center; }
+}
+@media (max-width: 560px) { .cases__grade { gap: 10px; } .case { border-radius: 18px; } }
+
+/* ===== Case real na página do produto ===== */
+.case-prod { grid-column: 1 / -1; margin: 0 auto 16px; width: 100%; max-width: 560px; border-radius: 24px; overflow: hidden; background: var(--ink-2); border: 1px solid var(--linha); }
+.case-prod img { display: block; width: 100%; height: auto; }
+.case-prod figcaption { padding: 14px 18px; font-size: .9rem; color: var(--texto-2); line-height: 1.45; }
+.case-prod figcaption strong { color: var(--texto); }

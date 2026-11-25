@@ -68,6 +68,11 @@ export function picFrame(nome, alt, b, { classe = '', eager = false } = {}) {
   const base = `${b}assets/img/antes-depois/${nome}`;
   return `<picture class="${classe}"><source type="image/webp" srcset="${base}.webp"><img src="${base}.jpg" width="720" height="960" alt="${esc(alt)}" ${eager ? '' : 'loading="lazy"'} decoding="async"></picture>`;
 }
+/* Foto de case (cliente com o produto): WebP 600/900 + JPG 900, proporção real do arquivo */
+export function picCase(caso, b, { sizes = '(min-width: 900px) 22vw, 46vw', eager = false, classe = '' } = {}) {
+  const base = `${b}assets/img/cases/${caso.arquivo}`;
+  return `<picture class="${classe}"><source type="image/webp" srcset="${base}-600.webp 600w, ${base}-900.webp 900w" sizes="${sizes}"><img src="${base}.jpg" width="${caso.w}" height="${caso.h}" alt="${esc(caso.alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></picture>`;
+}
 export function picPoster(v, b, alt = '') {
   const base = `${b}assets/video/${v.poster}`;
   return `<picture><source type="image/webp" srcset="${base}.webp"><img src="${base}.jpg" width="540" height="960" alt="${esc(alt)}" loading="lazy" decoding="async"></picture>`;
