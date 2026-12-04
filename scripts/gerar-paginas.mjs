@@ -152,16 +152,6 @@ function antesDepois(par, b, { eager = false } = {}) {
 </figure>`;
 }
 
-function placeholderAntesDepois() {
-  return `<figure class="ad ad--vazio">
-  <div class="ad__palco ad__palco--vazio">
-    <span class="ad__vazio">${icon('camera')}<strong>[FOTO ANTES — cliente]</strong></span>
-    <span class="ad__vazio">${icon('camera')}<strong>[FOTO DEPOIS — cliente]</strong></span>
-  </div>
-  <figcaption>Espaço reservado para fotos reais de clientes, com autorização de uso de imagem.</figcaption>
-</figure>`;
-}
-
 function blocoAntesDepoisHome(b) {
   const pares = Y.antesDepois.filter((par) => par.home !== false);
   const abas = pares.map((par, i) => {
@@ -287,8 +277,6 @@ function blocoResultadoProduto(p, b) {
   const caso = Y.cases.find((x) => x.produto === p.slug);
   if (caso) partes.push(`<figure class="case-prod" data-reveal>${picCase(caso, b, { sizes: '(min-width: 900px) 40vw, 90vw' })}<figcaption><strong>Case real</strong> · ${esc(caso.legenda)}. Resultados podem variar de pessoa para pessoa.</figcaption></figure>`);
   pares.forEach((par) => partes.push(`<div class="resultado__ad" data-reveal>${antesDepois(par, b)}</div>`));
-  // Espaço reservado só quando o produto não tem nenhuma prova visual (nem foto, nem vídeo, nem case).
-  if (!pares.length && !vids.length && !caso) partes.push(`<div class="resultado__ad" data-reveal>${placeholderAntesDepois()}</div>`);
   if (Y.casesVideo.produto && Y.casesVideo.produto === p.slug) {
     const cv = Y.casesVideo;
     partes.push(`<figure class="video-produto" data-reveal>
@@ -471,7 +459,10 @@ async function gerarProduto(p, modelo) {
     ext: EXT,
     i_seta: icon('seta'), i_seta_esq: icon('setaEsq'), i_wa: icon('whatsapp'), i_sacola: icon('sacola'), i_externo: icon('externo'), i_loja: icon('loja'), i_fechar: icon('fechar'), i_pause: icon('pause'), i_relogio: icon('relogio')
   };
-  await salvar(`${rel}index.html`, render(modelo, v, 'produto.html'));
+  let html = render(modelo, v, 'produto.html');
+  // Sem prova visual (foto, vídeo ou case), a seção "Resultado" some em vez de mostrar placeholder.
+  if (!v.resultado) html = html.replace(/\s*<!-- 6\. RESULTADO -->[\s\S]*?<\/section>/, '');
+  await salvar(`${rel}index.html`, html);
 }
 
 async function gerarCatalogo() {
@@ -521,10 +512,18 @@ async function gerarDistribuidor() {
 
 async function gerarSitemap() {
   const hoje = new Date().toISOString().slice(0, 10);
-  const urls = ['', 'produtos/', ...produtos.map((p) => `produtos/${p.slug}/`), 'onde-comprar/', 'seja-distribuidor/'];
+  const entradas = [
+    { rel: '', prio: '1.0' },
+    { rel: 'produtos/', prio: '0.7' },
+    ...produtos.map((p) => ({ rel: `produtos/${p.slug}/`, prio: '0.8', produto: p })),
+    { rel: 'onde-comprar/', prio: '0.7' },
+    { rel: 'seja-distribuidor/', prio: '0.7' }
+  ];
+  // Imagem do produto entra no sitemap (Google Imagens) junto com a URL da página.
+  const imagem = (p) => `<image:image><image:loc>${abs(`assets/img/produtos/${p.img}-1200.webp`)}</image:loc><image:title>${esc(p.nomeCompleto)}</image:title></image:image>`;
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map((u) => `  <url><loc>${abs(u)}</loc><lastmod>${hoje}</lastmod><priority>${u === '' ? '1.0' : u.split('/').length > 2 ? '0.8' : '0.7'}</priority></url>`).join('\n')}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+${entradas.map((e) => `  <url><loc>${abs(e.rel)}</loc><lastmod>${hoje}</lastmod><priority>${e.prio}</priority>${e.produto ? imagem(e.produto) : ''}</url>`).join('\n')}
 </urlset>
 `;
   await salvar('sitemap.xml', xml);

@@ -38,7 +38,7 @@
         nome: 'Shopee',
         rotulo: 'Loja oficial',
         texto: 'A loja oficial da Youse Cosmetics na Shopee.',
-        url: 'https://shopee.com.br/search?keyword=youse%20cosmetics', // [PREENCHER: trocar pelo link exato da loja oficial na Shopee. Por enquanto leva à busca por Youse Cosmetics]
+        url: 'https://shopee.com.br/search?keyword=youse%20cosmetics', // Busca por "Youse Cosmetics" na Shopee: mantida por enquanto, por decisão do cliente.
         cta: 'Comprar na Shopee'
       },
       {

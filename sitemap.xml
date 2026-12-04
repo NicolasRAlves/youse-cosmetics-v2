@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.yousecosmetics.com.br/</loc><lastmod>2026-11-25</lastmod><priority>1.0</priority></url>
-  <url><loc>https://www.yousecosmetics.com.br/produtos/</loc><lastmod>2026-11-25</lastmod><priority>0.7</priority></url>
-  <url><loc>https://www.yousecosmetics.com.br/produtos/quiabo/</loc><lastmod>2026-11-25</lastmod><priority>0.8</priority></url>
-  <url><loc>https://www.yousecosmetics.com.br/produtos/youliss/</loc><lastmod>2026-11-25</lastmod><priority>0.8</priority></url>
-  <url><loc>https://www.yousecosmetics.com.br/produtos/btx-quiabo/</loc><lastmod>2026-11-25</lastmod><priority>0.8</priority></url>
-  <url><loc>https://www.yousecosmetics.com.br/produtos/sos/</loc><lastmod>2026-11-25</lastmod><priority>0.8</priority></url>
-  <url><loc>https://www.yousecosmetics.com.br/produtos/colageno/</loc><lastmod>2026-11-25</lastmod><priority>0.8</priority></url>
-  <url><loc>https://www.yousecosmetics.com.br/produtos/hydraspecial/</loc><lastmod>2026-11-25</lastmod><priority>0.8</priority></url>
-  <url><loc>https://www.yousecosmetics.com.br/produtos/pos-salao/</loc><lastmod>2026-11-25</lastmod><priority>0.8</priority></url>
-  <url><loc>https://www.yousecosmetics.com.br/produtos/glamour/</loc><lastmod>2026-11-25</lastmod><priority>0.8</priority></url>
-  <url><loc>https://www.yousecosmetics.com.br/produtos/purify/</loc><lastmod>2026-11-25</lastmod><priority>0.8</priority></url>
-  <url><loc>https://www.yousecosmetics.com.br/produtos/bomba-de-vitaminas/</loc><lastmod>2026-11-25</lastmod><priority>0.8</priority></url>
-  <url><loc>https://www.yousecosmetics.com.br/produtos/oil-blend-argan/</loc><lastmod>2026-11-25</lastmod><priority>0.8</priority></url>
-  <url><loc>https://www.yousecosmetics.com.br/produtos/oil-blend-rose/</loc><lastmod>2026-11-25</lastmod><priority>0.8</priority></url>
-  <url><loc>https://www.yousecosmetics.com.br/produtos/natocream/</loc><lastmod>2026-11-25</lastmod><priority>0.8</priority></url>
-  <url><loc>https://www.yousecosmetics.com.br/onde-comprar/</loc><lastmod>2026-11-25</lastmod><priority>0.7</priority></url>
-  <url><loc>https://www.yousecosmetics.com.br/seja-distribuidor/</loc><lastmod>2026-11-25</lastmod><priority>0.7</priority></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url><loc>https://www.yousecosmetics.com.br/</loc><lastmod>2026-12-04</lastmod><priority>1.0</priority></url>
+  <url><loc>https://www.yousecosmetics.com.br/produtos/</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
+  <url><loc>https://www.yousecosmetics.com.br/produtos/quiabo/</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority><image:image><image:loc>https://www.yousecosmetics.com.br/assets/img/produtos/quiabo-1200.webp</image:loc><image:title>Quiabo Reestruturante Premium</image:title></image:image></url>
+  <url><loc>https://www.yousecosmetics.com.br/produtos/youliss/</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority><image:image><image:loc>https://www.yousecosmetics.com.br/assets/img/produtos/youliss_2-1200.webp</image:loc><image:title>Youliss Reestruturante Premium</image:title></image:image></url>
+  <url><loc>https://www.yousecosmetics.com.br/produtos/btx-quiabo/</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority><image:image><image:loc>https://www.yousecosmetics.com.br/assets/img/produtos/btx-1200.webp</image:loc><image:title>BTX Quiabo Tratamento Capilar</image:title></image:image></url>
+  <url><loc>https://www.yousecosmetics.com.br/produtos/sos/</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority><image:image><image:loc>https://www.yousecosmetics.com.br/assets/img/produtos/sos-1200.webp</image:loc><image:title>Máscara SOS Antiemborrachamento</image:title></image:image></url>
+  <url><loc>https://www.yousecosmetics.com.br/produtos/colageno/</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority><image:image><image:loc>https://www.yousecosmetics.com.br/assets/img/produtos/marrom-1200.webp</image:loc><image:title>Kit Colágeno</image:title></image:image></url>
+  <url><loc>https://www.yousecosmetics.com.br/produtos/hydraspecial/</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority><image:image><image:loc>https://www.yousecosmetics.com.br/assets/img/produtos/hydro-1200.webp</image:loc><image:title>Kit Hydraspecial</image:title></image:image></url>
+  <url><loc>https://www.yousecosmetics.com.br/produtos/pos-salao/</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority><image:image><image:loc>https://www.yousecosmetics.com.br/assets/img/produtos/salao-1200.webp</image:loc><image:title>Kit Pós Salão</image:title></image:image></url>
+  <url><loc>https://www.yousecosmetics.com.br/produtos/glamour/</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority><image:image><image:loc>https://www.yousecosmetics.com.br/assets/img/produtos/glamour-1200.webp</image:loc><image:title>Kit Glamour</image:title></image:image></url>
+  <url><loc>https://www.yousecosmetics.com.br/produtos/purify/</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority><image:image><image:loc>https://www.yousecosmetics.com.br/assets/img/produtos/purify-1200.webp</image:loc><image:title>Shampoo Purify Antirresíduos</image:title></image:image></url>
+  <url><loc>https://www.yousecosmetics.com.br/produtos/bomba-de-vitaminas/</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority><image:image><image:loc>https://www.yousecosmetics.com.br/assets/img/produtos/bomba-1200.webp</image:loc><image:title>Shampoo Bomba de Vitaminas</image:title></image:image></url>
+  <url><loc>https://www.yousecosmetics.com.br/produtos/oil-blend-argan/</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority><image:image><image:loc>https://www.yousecosmetics.com.br/assets/img/produtos/blend-1200.webp</image:loc><image:title>Oil Blend Argan</image:title></image:image></url>
+  <url><loc>https://www.yousecosmetics.com.br/produtos/oil-blend-rose/</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority><image:image><image:loc>https://www.yousecosmetics.com.br/assets/img/produtos/rose-1200.webp</image:loc><image:title>Oil Blend Rosé</image:title></image:image></url>
+  <url><loc>https://www.yousecosmetics.com.br/produtos/natocream/</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority><image:image><image:loc>https://www.yousecosmetics.com.br/assets/img/produtos/nato_azul-1200.webp</image:loc><image:title>Natocream Leave-in Hidratante</image:title></image:image></url>
+  <url><loc>https://www.yousecosmetics.com.br/onde-comprar/</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
+  <url><loc>https://www.yousecosmetics.com.br/seja-distribuidor/</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
 </urlset>

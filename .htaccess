@@ -1,0 +1,48 @@
+# Youse Cosmetics · regras para a Hostinger (Apache / LiteSpeed)
+# Enviado junto com o site (ver scripts/preparar-publicacao.mjs).
+
+# Host canônico: https://www.yousecosmetics.com.br
+# Se o canônico for trocado (ex.: sem www), altere também site.url em data/produtos.js.
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# 1) Tudo vai para HTTPS e para o host com www (evita páginas duplicadas no Google)
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^yousecosmetics\.com\.br$ [NC]
+RewriteRule ^(.*)$ https://www.yousecosmetics.com.br/$1 [R=301,L]
+
+# 2) /index.html → / (uma só URL por página)
+RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html[\s?] [NC]
+RewriteRule ^(([^/]+/)*)index\.html$ /$1 [R=301,L]
+
+# 3) Pastas de trabalho nunca devem ser acessíveis publicamente
+RewriteRule ^\.git(/|$) - [F,L]
+RewriteRule ^(scripts|templates|docs|node_modules)(/|$) - [F,L]
+</IfModule>
+
+Options -Indexes
+ErrorDocument 404 /404.html
+
+# Compressão (HTML, CSS, JS, SVG, XML, JSON)
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css application/javascript text/plain application/xml application/json image/svg+xml
+</IfModule>
+
+# Cache do navegador: imagens e vídeos por 1 mês; CSS/JS por 1 dia; HTML sempre atualizado
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType image/webp "access plus 1 month"
+ExpiresByType image/png "access plus 1 month"
+ExpiresByType image/jpeg "access plus 1 month"
+ExpiresByType image/x-icon "access plus 1 month"
+ExpiresByType video/mp4 "access plus 1 month"
+ExpiresByType text/css "access plus 1 day"
+ExpiresByType application/javascript "access plus 1 day"
+ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
+
+# Cabeçalhos de segurança básicos
+<IfModule mod_headers.c>
+Header set X-Content-Type-Options "nosniff"
+Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
